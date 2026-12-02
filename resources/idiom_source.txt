@@ -1,0 +1,5 @@
+Original word bank: https://github.com/NeonStack67/terminal-neko/blob/main/src/main/resources/idiom.txt
+Imported unchanged on 2026-11-25.
+Game rules: Main.java::doWork(); trim each line, keep four-character lines,
+randomly choose an idiom and missing character, compare the first input character.
+Correct answer: +5 money. Incorrect or empty answer: no reward, no penalty.

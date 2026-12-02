@@ -1,0 +1,778 @@
+[gd_scene format=3 uid="uid://qda10u2tdfyu"]
+
+[ext_resource type="Texture2D" uid="uid://dwdam1cuij2hn" path="res://assets/cat_placeholder.svg" id="1_cat"]
+[ext_resource type="Script" uid="uid://bx6wenbhsf614" path="res://scripts/main.gd" id="2_main"]
+
+[ext_resource type="PackedScene" path="res://scenes/training_game.tscn" id="3_training"]
+[ext_resource type="Script" path="res://scripts/faith_mark.gd" id="4_faith"]
+
+[sub_resource type="StyleBoxFlat" id="HoverStyle"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.22, 0.22, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.11, 0.11, 0.125, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="SmallLinkStyle"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.11, 0.125, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="MainTheme"]
+default_font_size = 20
+Button/colors/font_color = Color(0.92, 0.92, 0.94, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/hover = SubResource("HoverStyle")
+Button/styles/normal = SubResource("ButtonStyle")
+Button/styles/pressed = SubResource("HoverStyle")
+Label/colors/font_color = Color(0.92, 0.92, 0.94, 1)
+
+[sub_resource type="StyleBoxFlat" id="HeaderStyle"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.075, 0.075, 0.085, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="RoomStyle"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_o5qli"]
+
+[node name="Main" type="Control" unique_id=822117107]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("MainTheme")
+script = ExtResource("2_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=938107873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1187814419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=62336308]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="PanelContainer" parent="Margin/Layout" unique_id=1595210641]
+layout_mode = 2
+theme_override_styles/panel = SubResource("HeaderStyle")
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/Header" unique_id=1865373064]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Margin/Layout/Header/Row" unique_id=1183216422]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Pet World"
+
+[node name="Clock" type="Label" parent="Margin/Layout/Header/Row" unique_id=719810106]
+layout_mode = 2
+text = "正在读取时间……"
+
+[node name="Room" type="PanelContainer" parent="Margin/Layout" unique_id=1391002460]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/Room" unique_id=1419417205]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FaithMark" type="Node2D" parent="Margin/Layout/Room"]
+position = Vector2(65, 110)
+script = ExtResource("4_faith")
+
+[node name="RoomHeading" type="HBoxContainer" parent="Margin/Layout/Room/Content" unique_id=833072180]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Layout/Room/Content/RoomHeading" unique_id=3932250]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "宠物房间"
+
+[node name="Weather" type="Label" parent="Margin/Layout/Room/Content/RoomHeading" unique_id=427219417]
+layout_mode = 2
+text = "天气：晴"
+
+[node name="PetCenter" type="CenterContainer" parent="Margin/Layout/Room/Content" unique_id=1719112982]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Pet" type="VBoxContainer" parent="Margin/Layout/Room/Content/PetCenter" unique_id=1162733799]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Portrait" type="TextureRect" parent="Margin/Layout/Room/Content/PetCenter/Pet" unique_id=857663817]
+custom_minimum_size = Vector2(240, 195)
+layout_mode = 2
+texture = ExtResource("1_cat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Margin/Layout/Room/Content/PetCenter/Pet" unique_id=188062546]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Niko"
+horizontal_alignment = 1
+
+[node name="HeavenlySymbol" type="Label" parent="Margin/Layout/Room/Content/PetCenter/Pet"]
+visible = false
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 80
+text = "✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Activity" type="Label" parent="Margin/Layout/Room/Content/PetCenter/Pet" unique_id=442949359]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+text = "正在房间里悠闲地休息……"
+horizontal_alignment = 1
+
+[node name="ReadoptButton" type="Button" parent="Margin/Layout/Room/Content/PetCenter/Pet"]
+visible = false
+layout_mode = 2
+text = "重新领养一只小猫"
+
+[node name="NoticeButton" type="Button" parent="Margin/Layout/Room/Content/PetCenter/Pet"]
+visible = false
+layout_mode = 2
+text = "张贴寻猫启事（每日一次）"
+
+[node name="Caption" type="Label" parent="Margin/Layout/Room/Content" unique_id=1867064387]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "自由活动 · 界面布局预览"
+
+[node name="StatusPage" type="PanelContainer" parent="Margin/Layout" unique_id=1419473746]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/StatusPage" unique_id=1333319419]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Layout/StatusPage/Content" unique_id=812527096]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "宠物状态"
+
+[node name="Center" type="CenterContainer" parent="Margin/Layout/StatusPage/Content" unique_id=1641581345]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Message" type="VBoxContainer" parent="Margin/Layout/StatusPage/Content/Center" unique_id=856935356]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Heading" type="Label" parent="Margin/Layout/StatusPage/Content/Center/Message" unique_id=1906550237]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Niko"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Margin/Layout/StatusPage/Content/Center/Message" unique_id=1384211500]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+text = "正在读取宠物状态……"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Margin/Layout/StatusPage/Content" unique_id=131697642]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "点击底部菜单切换，选择“宠物活动”返回房间。"
+
+[node name="InteractionPage" type="PanelContainer" parent="Margin/Layout" unique_id=570634258]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/InteractionPage" unique_id=734552414]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Layout/InteractionPage/Content" unique_id=693351139]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "宠物互动"
+
+[node name="Center" type="MarginContainer" parent="Margin/Layout/InteractionPage/Content" unique_id=1833114578]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Message" type="VBoxContainer" parent="Margin/Layout/InteractionPage/Content/Center" unique_id=974480025]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Layout/InteractionPage/Content/Center/Message" unique_id=1418720850]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "照顾与互动"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Margin/Layout/InteractionPage/Content/Center/Message" unique_id=1983447296]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "正在读取猫粮数量……"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ActionsScroll" type="ScrollContainer" parent="Margin/Layout/InteractionPage/Content/Center/Message"]
+custom_minimum_size = Vector2(0, 136)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Actions" type="GridContainer" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll" unique_id=1336565931]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="FeedButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=1649475488]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "喂猫粮 × 1"
+
+[node name="SuperFeedButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=1312845775]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "喂超级猫粮 × 1"
+
+[node name="WaterButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=1481804969]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "喝水（免费）"
+
+[node name="MilkButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=928338393]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "喂牛奶 × 1"
+
+[node name="PetButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=1186128511]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "爱抚（亲密度 +1）"
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions" unique_id=953087653]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "玩耍（消耗 1 个球）"
+tooltip_text = "生病时暂停玩耍，请先治疗；不会消耗球。"
+
+[node name="FishButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "每日按电脑本地日期，首次喂鱼获得 1 次机会。同日再次喂鱼仍消耗鱼，不增加机会。"
+text = "喂鱼（每日首条 +1 次）"
+
+[node name="BathButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "洗澡（清洁度 +24）"
+
+[node name="CleanButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "排泄物达到 4 时可免费清零。猫粮实际增加饱食度时 +1，超级猫粮 +2，牛奶 +1；吃饱不增加。"
+text = "打扫（排泄物清零）"
+
+[node name="TreatButton" type="Button" parent="Margin/Layout/InteractionPage/Content/Center/Message/ActionsScroll/Actions"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "治疗（20 元）"
+tooltip_text = "生病时治疗：恢复健康，清空排泄物，清洁度回满，饱食度 +2。健康时不扣钱。"
+
+[node name="Feedback" type="Label" parent="Margin/Layout/InteractionPage/Content/Center/Message" unique_id=1924924677]
+custom_minimum_size = Vector2(700, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "猫粮、超级猫粮满饱仍消耗；牛奶两项都满时不消耗。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Margin/Layout/InteractionPage/Content" unique_id=1546094946]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "按钮区可向下滚动；排泄物满 4 后需打扫，脏乱三小时会生病；生病暂停玩耍和训练。"
+
+[node name="ShopPage" type="PanelContainer" parent="Margin/Layout" unique_id=74294470]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/ShopPage" unique_id=523714164]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Layout/ShopPage/Content" unique_id=290728465]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "商店"
+
+[node name="Balance" type="Label" parent="Margin/Layout/ShopPage/Content" unique_id=1281891446]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "当前金钱：正在读取……"
+
+[node name="Products" type="ScrollContainer" parent="Margin/Layout/ShopPage/Content" unique_id=1604871183]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Layout/ShopPage/Content/Products" unique_id=629226338]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="cat_food" type="HBoxContainer" parent="Margin/Layout/ShopPage/Content/Products/Rows" unique_id=589662014]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemName" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/cat_food" unique_id=1628896519]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "猫粮"
+
+[node name="Price" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/cat_food" unique_id=1156385545]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "5 元 / 件"
+
+[node name="Owned" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/cat_food" unique_id=2043233152]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "已有：0"
+
+[node name="BuyButton" type="Button" parent="Margin/Layout/ShopPage/Content/Products/Rows/cat_food" unique_id=1962644839]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "购买 × 1"
+
+[node name="super_food" type="HBoxContainer" parent="Margin/Layout/ShopPage/Content/Products/Rows" unique_id=1302243628]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemName" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/super_food" unique_id=2054643926]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "超级猫粮"
+
+[node name="Price" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/super_food" unique_id=300534458]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "9 元 / 件"
+
+[node name="Owned" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/super_food" unique_id=1494518896]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "已有：0"
+
+[node name="BuyButton" type="Button" parent="Margin/Layout/ShopPage/Content/Products/Rows/super_food" unique_id=1504104400]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "购买 × 1"
+
+[node name="milk" type="HBoxContainer" parent="Margin/Layout/ShopPage/Content/Products/Rows" unique_id=1760212743]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemName" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/milk" unique_id=2108006683]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "牛奶"
+
+[node name="Price" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/milk" unique_id=1870938809]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "7 元 / 件"
+
+[node name="Owned" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/milk" unique_id=1993693118]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "已有：0"
+
+[node name="BuyButton" type="Button" parent="Margin/Layout/ShopPage/Content/Products/Rows/milk" unique_id=1342666403]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "购买 × 1"
+
+[node name="fish" type="HBoxContainer" parent="Margin/Layout/ShopPage/Content/Products/Rows" unique_id=765702976]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemName" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/fish" unique_id=734470935]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "鱼"
+
+[node name="Price" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/fish" unique_id=379365339]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "15 元 / 件"
+
+[node name="Owned" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/fish" unique_id=1088161438]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "已有：0"
+
+[node name="BuyButton" type="Button" parent="Margin/Layout/ShopPage/Content/Products/Rows/fish" unique_id=903914127]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "购买 × 1"
+
+[node name="ball" type="HBoxContainer" parent="Margin/Layout/ShopPage/Content/Products/Rows" unique_id=1023761179]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemName" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/ball" unique_id=1694703293]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "球"
+
+[node name="Price" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/ball" unique_id=1279307446]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "8 元 / 件"
+
+[node name="Owned" type="Label" parent="Margin/Layout/ShopPage/Content/Products/Rows/ball" unique_id=1789369523]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "已有：0"
+
+[node name="BuyButton" type="Button" parent="Margin/Layout/ShopPage/Content/Products/Rows/ball" unique_id=816526979]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "购买 × 1"
+
+[node name="Availability" type="Label" parent="Margin/Layout/ShopPage/Content" unique_id=377738830]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "所有商品均可在互动页使用。鱼：每日首次喂食获得 1 次训练机会，重复喂鱼仍消耗。"
+autowrap_mode = 2
+
+[node name="Feedback" type="Label" parent="Margin/Layout/ShopPage/Content" unique_id=628701831]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "选择商品购买，每次获得 1 件。"
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Margin/Layout/ShopPage/Content" unique_id=1740573577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "点击底部菜单切换，选择“宠物活动”返回房间。"
+
+[node name="TrainingPage" type="PanelContainer" parent="Margin/Layout" unique_id=959492820]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Game" parent="Margin/Layout/TrainingPage" instance=ExtResource("3_training")]
+layout_mode = 2
+
+[node name="WorkPage" type="PanelContainer" parent="Margin/Layout" unique_id=1774749576]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/WorkPage" unique_id=292883107]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Layout/WorkPage/Content" unique_id=1078584445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "打工挣钱"
+
+[node name="Balance" type="Label" parent="Margin/Layout/WorkPage/Content" unique_id=802590072]
+layout_mode = 2
+text = "当前金钱：正在读取……"
+
+[node name="Center" type="CenterContainer" parent="Margin/Layout/WorkPage/Content" unique_id=398571433]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Message" type="VBoxContainer" parent="Margin/Layout/WorkPage/Content/Center" unique_id=2052305062]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=438406606]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "成语填空"
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=945047390]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "等待出题"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=1183532766]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "填写 □ 处缺失的汉字。答对 +5 元，答错不扣钱。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Answer" type="LineEdit" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=899079350]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+placeholder_text = "输入缺失的汉字，按回车提交"
+alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=184780771]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SubmitButton" type="Button" parent="Margin/Layout/WorkPage/Content/Center/Message/Actions" unique_id=366080548]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "提交答案"
+
+[node name="NextButton" type="Button" parent="Margin/Layout/WorkPage/Content/Center/Message/Actions" unique_id=928425472]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "跳过本题"
+
+[node name="Feedback" type="Label" parent="Margin/Layout/WorkPage/Content/Center/Message" unique_id=1926992683]
+custom_minimum_size = Vector2(700, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "请填写缺失的汉字。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Margin/Layout/WorkPage/Content" unique_id=1386375951]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "点击底部菜单切换，选择“宠物活动”返回房间。"
+
+[node name="SettingsPage" type="PanelContainer" parent="Margin/Layout" unique_id=236267748]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("RoomStyle")
+
+[node name="Content" type="VBoxContainer" parent="Margin/Layout/SettingsPage" unique_id=1200376718]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="HBoxContainer" parent="Margin/Layout/SettingsPage/Content" unique_id=361514669]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/SettingsPage/Content/Title"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "设置"
+
+[node name="TestimonyButton" type="Button" parent="Margin/Layout/SettingsPage/Content/Title"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("SmallLinkStyle")
+theme_override_styles/hover = SubResource("SmallLinkStyle")
+theme_override_styles/pressed = SubResource("SmallLinkStyle")
+text = "作者见证"
+
+[node name="Center" type="CenterContainer" parent="Margin/Layout/SettingsPage/Content" unique_id=1369450857]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Message" type="VBoxContainer" parent="Margin/Layout/SettingsPage/Content/Center" unique_id=672230185]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Margin/Layout/SettingsPage/Content/Center/Message" unique_id=624351884]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "存档管理"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Margin/Layout/SettingsPage/Content/Center/Message" unique_id=942058429]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "正在读取存档信息……"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SaveButton" type="Button" parent="Margin/Layout/SettingsPage/Content/Center/Message" unique_id=170645268]
+layout_mode = 2
+text = "手动保存"
+
+[node name="LoadButton" type="Button" parent="Margin/Layout/SettingsPage/Content/Center/Message" unique_id=1821357925]
+layout_mode = 2
+text = "重新读取存档"
+
+[node name="Hint" type="Label" parent="Margin/Layout/SettingsPage/Content" unique_id=532856596]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "点击底部菜单切换，选择“宠物活动”返回房间。"
+
+[node name="MenuBar" type="HBoxContainer" parent="Margin/Layout" unique_id=1827224321]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ActivityButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=745686671]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "宠物活动"
+
+[node name="StatusButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=150796540]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "宠物状态"
+
+[node name="InteractionButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=1168527304]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "宠物互动"
+
+[node name="ShopButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=887530865]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "商店"
+
+[node name="TrainingButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=2009432398]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "训练"
+
+[node name="WorkButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=374971610]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "打工"
+
+[node name="SettingsButton" type="Button" parent="Margin/Layout/MenuBar" unique_id=1248812808]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_o5qli")
+text = "设置"
+
+[node name="PrototypeNote" type="Label" parent="Margin/Layout" unique_id=83409138]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.65, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "布局预览 · 菜单可切换，时间与宠物信息为示意"
+horizontal_alignment = 1
+autowrap_mode = 2

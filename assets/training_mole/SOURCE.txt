@@ -1,0 +1,8 @@
+Imported from https://github.com/hongjunli256/typegame-remake
+Source directories: KMole2/PNG and KMole2/WAVE
+Source commit: c4ac4cca535ba926f77b57731667f193c67e5911
+Imported unchanged on 2026-11-27 for the user's requested local prototype.
+These are third-party assets, not original Pet World artwork.
+The upstream asset licensing and original artwork ownership have not been verified.
+The Godot gameplay code is implemented separately in scripts/letter_mole_game.gd,
+scripts/mole_board.gd and scripts/training_panel.gd.

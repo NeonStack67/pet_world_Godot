@@ -1,0 +1,23 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local third-party games and build dependencies used for playtesting.
+/.reference_games/
+
+# Local editor libraries, exports and build output.
+/export_templates/
+/feature_profiles/
+/script_templates/
+/text_editor_themes/
+/build/
+/dist/
+/exports/
+
+# Player saves, credentials and local logs.
+save.json
+save.json.*
+.env
+.env.*
+!.env.example
+*.log
